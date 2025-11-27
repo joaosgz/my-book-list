@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBookList</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>MyBookList</h1>
+
+    <nav class="main-nav">
+        <button class="nav-btn active" data-page="home">🏠 Início</button>
+        <button class="nav-btn" data-page="ranking">🏆 Ranking</button>
+        <button class="nav-btn" data-page="favorites">⭐ Favoritos</button>
+    </nav>
+
+    <div class="header-actions">
+        <button id="themeToggle">🌙 Tema</button>
+        <button id="userBtn">👤 Entrar / Criar Conta</button>
+    </div>
+</header>
+
+<!--LOGIN / CADASTRO-->
+<div id="authModal" class="modal">
+    <div class="modal-content auth-box">
+        <span class="close" id="closeAuth">&times;</span>
+        <h2>Login / Cadastro</h2>
+        
+        <div class="input-group">
+            <input id="userName" type="text" placeholder="Usuário" required>
+        </div>
+        <div class="input-group">
+            <input id="userPass" type="password" placeholder="Senha" required>
+        </div>
+
+        <div class="button-group">
+            <button id="loginUser" class="btn-primary">Entrar</button>
+            <button id="registerUser" class="btn-secondary">Cadastrar</button>
+        </div>
+
+        <p id="authMsg" class="auth-message"></p>
+    </div>
+</div>
+
+<!-- PÁGINA INICIAL -->
+<section id="home-page" class="page active">
+    <h2 class="tituloSessao">Livros Recentes</h2>
+
+    <div id="book-list" class="book-container"></div>
+
+</section>
+
+<!--RANKING -->
+<section id="ranking-page" class="page">
+    <div class="page-header">
+        <h2>🏆 Ranking dos Livros</h2>
+        <p>Os livros mais bem avaliados pela comunidade</p>
+    </div>
+
+    <div class="ranking-controls">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="fantasy">Fantasia</button>
+        <button class="filter-btn" data-filter="adventure">Aventura</button>
+        <button class="filter-btn" data-filter="romance">Romance</button>
+        <button class="filter-btn" data-filter="scifi">Ficção Científica</button>
+    </div>
+
+    <div id="ranking-list" class="ranking-container"></div>
+    
+</section>
+
+<!-- FAVORITOS -->
+<section id="favorites-page" class="page">
+    <h2 class="tituloSessao">⭐ Meus Favoritos</h2>
+    <div id="favorites-list" class="book-container"></div>
+    
+</section>
+
+
+<!-- BOTÃO PARA ADICIONAR LIVRO -->
+<button id="addBtn" class="add-button">+</button>
+
+<!-- FORMULÁRIO PARA ADICIONAR LIVRO -->
+<div id="addPopup" class="modal">
+    <div class="modal-content add-popup">
+        <span class="close" onclick="toggleAdd()">&times;</span>
+        <h2>Adicionar Novo Livro</h2>
+        
+        <div class="input-group">
+            <input id="title" type="text" placeholder="Título" required>
+        </div>
+        <div class="input-group">
+            <input id="author" type="text" placeholder="Autor" required>
+        </div>
+        <div class="input-group">
+            <input id="cover" type="text" placeholder="URL da capa" required>
+        </div>
+        <div class="input-group">
+            <select id="genre" required>
+                <option value="">Selecione o gênero</option>
+                <option value="fantasy">Fantasia</option>
+                <option value="adventure">Aventura</option>
+                <option value="romance">Romance</option>
+                <option value="scifi">Ficção Científica</option>
+                <option value="mystery">Mistério</option>
+                <option value="horror">Terror</option>
+                <option value="biography">Biografia</option>
+                <option value="history">História</option>
+                <option value="other">Outro</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <select id="rating" required>
+                <option value="">Selecione a nota</option>
+                <option value="5">★★★★★ - Excelente</option>
+                <option value="4">★★★★☆ - Muito Bom</option>
+                <option value="3">★★★☆☆ - Bom</option>
+                <option value="2">★★☆☆☆ - Regular</option>
+                <option value="1">★☆☆☆☆ - Ruim</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <textarea id="review" placeholder="Sua resenha (opcional)"></textarea>
+        </div>
+        
+        <div class="button-group">
+            <button onclick="addBook()" class="btn-primary">Salvar Livro</button>
+            <button onclick="toggleAdd()" class="btn-secondary">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
